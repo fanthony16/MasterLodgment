@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <connectionStrings>
+    <add name="ConString" connectionString="data Source=p-enpower;Initial Catalog=MultiFundDB;Integrated Security=false;User Id=MultiFundUser;Password=Password@123;"
+      providerName="System.Data.SqlClient" />
+  </connectionStrings>
+    <system.diagnostics>
+        <sources>
+            <!-- This section defines the logging configuration for My.Application.Log -->
+            <source name="DefaultSource" switchName="DefaultSwitch">
+                <listeners>
+                    <add name="FileLog"/>
+                    <!-- Uncomment the below section to write to the Application Event Log -->
+                    <!--<add name="EventLog"/>-->
+                </listeners>
+            </source>
+        </sources>
+        <switches>
+            <add name="DefaultSwitch" value="Information" />
+        </switches>
+        <sharedListeners>
+            <add name="FileLog"
+                 type="Microsoft.VisualBasic.Logging.FileLogTraceListener, Microsoft.VisualBasic, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                 initializeData="FileLogWriter"/>
+            <!-- Uncomment the below section and replace APPLICATION_NAME with the name of your application to write to the Application Event Log -->
+            <!--<add name="EventLog" type="System.Diagnostics.EventLogTraceListener" initializeData="APPLICATION_NAME"/> -->
+        </sharedListeners>
+    </system.diagnostics>
+    <applicationSettings>
+        <MasterLodgment.My.MySettings>
+            <setting name="MasterLodgment_com_ipintegrated_websms_WSIntegrator_1Service"
+                serializeAs="String">
+                <value>http://websms.ipintegrated.com/services/WSIntegrator_1</value>
+            </setting>
+            <setting name="MasterLodgment_localhost_Contribution" serializeAs="String">
+                <value>http://localhost:16974/webServices/Contributions.asmx</value>
+            </setting>
+            <setting name="MasterLodgment_midas_das_test_smssender" serializeAs="String">
+                <value>http://midas-das-test:7070/smssender/smssenderport</value>
+            </setting>
+            <setting name="MasterLodgment_com_pensure_nigeria_midas_das_test_testersv3"
+                serializeAs="String">
+                <value>https://midas-das-test.pensure-nigeria.com:7171/testersv3/testerport</value>
+            </setting>
+            <setting name="MasterLodgment_wsEmailValidation_EmailValidator"
+                serializeAs="String">
+                <value>http://localhost:14848/EmailValidator.asmx</value>
+            </setting>
+        </MasterLodgment.My.MySettings>
+    </applicationSettings>
+</configuration>

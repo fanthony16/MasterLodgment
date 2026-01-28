@@ -1,0 +1,816 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:ns0="http://ws.services.model.ecrs.pencom.gov.ng/" targetNamespace="http://ws.services.model.ecrs.pencom.gov.ng/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:complexType name="biodataUpdateRequest">
+    <xsd:sequence>
+      <xsd:element name="UserId" type="xsd:string" />
+      <xsd:element name="Password" type="xsd:string" />
+      <xsd:element name="BiodataUpdateRequestDetail">
+        <xsd:complexType>
+          <xsd:complexContent mixed="false">
+            <xsd:extension base="ns0:pfaRequest">
+              <xsd:sequence>
+                <xsd:element name="body">
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="contributor">
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element name="rsaPin" type="xsd:string" />
+                            <xsd:element name="surname" type="xsd:string" />
+                            <xsd:element name="firstName" type="xsd:string" />
+                            <xsd:element name="updates">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element maxOccurs="unbounded" name="field">
+                                    <xsd:complexType>
+                                      <xsd:sequence>
+                                        <xsd:element name="fieldCode" type="xsd:string" />
+                                        <xsd:element name="oldValue" type="xsd:string" />
+                                        <xsd:element name="newValue" type="xsd:string" />
+                                      </xsd:sequence>
+                                    </xsd:complexType>
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:extension>
+          </xsd:complexContent>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="biodataUpdateRequestResponse">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="biodataUpdateResponse" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="biometricUpdateRequest">
+    <xsd:sequence>
+      <xsd:element name="UserId" type="xsd:string" />
+      <xsd:element name="Password" type="xsd:string" />
+      <xsd:element name="BiometricUpdateRequestDetail">
+        <xsd:complexType>
+          <xsd:complexContent mixed="false">
+            <xsd:extension base="ns0:pfaRequest">
+              <xsd:sequence>
+                <xsd:element name="body">
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="contributor">
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element name="rsaPin" type="xsd:string" />
+                            <xsd:element name="surname" type="xsd:string" />
+                            <xsd:element name="firstName" type="xsd:string" />
+                            <xsd:element name="biometric">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="updateType" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="picture" type="xsd:base64Binary" />
+                                  <xsd:element minOccurs="0" name="signature" type="xsd:base64Binary" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:extension>
+          </xsd:complexContent>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="biometricUpdateRequestResponse">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="biometricUpdateResponse" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getRequestStatus">
+    <xsd:sequence>
+      <xsd:element name="UserId" type="xsd:string" />
+      <xsd:element name="Password" type="xsd:string" />
+      <xsd:element name="setId" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="getRequestStatusResponse">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="getRequestStatusResponse" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="recaptureRequest">
+    <xsd:sequence>
+      <xsd:element name="UserId" type="xsd:string" />
+      <xsd:element name="Password" type="xsd:string" />
+      <xsd:element name="RecaptureRequestDetail">
+        <xsd:complexType>
+          <xsd:complexContent mixed="false">
+            <xsd:extension base="ns0:pfaRequest">
+              <xsd:sequence>
+                <xsd:element name="body">
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="contributor">
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element name="dateOfRecapture" type="xsd:date" />
+                            <xsd:element name="formNumber" type="xsd:string" />
+                            <xsd:element name="personalData">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="rsaStatus" type="xsd:string" />
+                                  <xsd:element name="rsaPin" type="xsd:string" />
+                                  <xsd:element name="bvn" type="xsd:string" />
+                                  <xsd:element name="nin" type="xsd:string" />
+                                  <xsd:element name="title" type="xsd:string" />
+                                  <xsd:element name="surname" type="xsd:string" />
+                                  <xsd:element name="firstName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="maidenOrFormerName" type="xsd:string" />
+                                  <xsd:element name="gender" type="xsd:string" />
+                                  <xsd:element name="maritalStatus" type="xsd:string" />
+                                  <xsd:element name="nationality" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="stateOfOriginCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="localGovernmentOfOriginCode" type="xsd:string" />
+                                  <xsd:element name="dateOfBirth" type="xsd:anySimpleType" />
+                                  <xsd:element name="placeOfBirth" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="residenceCountryCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceHouseNameOrNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceZipCode" type="xsd:string" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="employmentRecord">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="sectorClass" type="xsd:string" />
+                                  <xsd:element name="employerCode" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="countryCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="stateCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="localGovernmentCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="townCity" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="streetName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="buildingNameOrNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="natureOfBusiness" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="dateOfFirstAppointment" type="xsd:date" />
+                                  <xsd:element minOccurs="0" name="dateOfCurrentEmployment" type="xsd:date" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="nextOfKinDetail">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="title" type="xsd:string" />
+                                  <xsd:element name="gender" type="xsd:string" />
+                                  <xsd:element name="surname" type="xsd:string" />
+                                  <xsd:element name="firstName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                                  <xsd:element name="relationship" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="residenceCountryCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceHouseNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="biometric">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="picture" type="xsd:base64Binary" />
+                                  <xsd:element minOccurs="0" name="signature" type="xsd:base64Binary" />
+                                  <xsd:element name="consentForm" type="xsd:base64Binary" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:extension>
+          </xsd:complexContent>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="recaptureRequestResponse">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="recaptureRequestResponse" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="registrationRequest">
+    <xsd:sequence>
+      <xsd:element name="USER_ID" type="xsd:string" />
+      <xsd:element name="Password" type="xsd:string" />
+      <xsd:element name="ContributorRegistrationRequestDetail">
+        <xsd:complexType>
+          <xsd:complexContent mixed="false">
+            <xsd:extension base="ns0:pfaRequest">
+              <xsd:sequence>
+                <xsd:element name="body">
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="contributor">
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element name="formNumber" type="xsd:string" />
+                            <xsd:element name="personalData">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="registrationType" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="temporaryPin" type="xsd:string" />
+                                  <xsd:element name="bvn" type="xsd:string" />
+                                  <xsd:element name="nin" type="xsd:string" />
+                                  <xsd:element name="title" type="xsd:string" />
+                                  <xsd:element name="surname" type="xsd:string" />
+                                  <xsd:element name="firstName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="maidenOrFormerName" type="xsd:string" />
+                                  <xsd:element name="gender" type="xsd:string" />
+                                  <xsd:element name="maritalStatus" type="xsd:string" />
+                                  <xsd:element name="nationality" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="stateOfOriginCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="localGovernmentOfOriginCode" type="xsd:string" />
+                                  <xsd:element name="dateOfBirth" type="xsd:anySimpleType" />
+                                  <xsd:element name="placeOfBirth" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="residenceCountryCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceHouseNameOrNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceZipCode" type="xsd:string" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="employmentRecord">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="sectorClass" type="xsd:string" />
+                                  <xsd:element name="employerCode" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="countryCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="stateCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="localGovernmentCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="townCity" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="streetName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="buildingNameOrNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="natureOfBusiness" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="dateOfFirstAppointment" type="xsd:date" />
+                                  <xsd:element minOccurs="0" name="dateOfCurrentEmployment" type="xsd:date" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="nextOfKinDetail">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="title" type="xsd:string" />
+                                  <xsd:element name="gender" type="xsd:string" />
+                                  <xsd:element name="surname" type="xsd:string" />
+                                  <xsd:element name="firstName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                                  <xsd:element name="relationship" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="residenceCountryCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceHouseNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="biometric">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="picture" type="xsd:base64Binary" />
+                                  <xsd:element minOccurs="0" name="signature" type="xsd:base64Binary" />
+                                  <xsd:element name="consentForm" type="xsd:base64Binary" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:extension>
+          </xsd:complexContent>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="registrationRequestResponse">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="registrationResponse" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="transitionalPinRequest">
+    <xsd:sequence>
+      <xsd:element name="UserId" type="xsd:string" />
+      <xsd:element name="Password" type="xsd:string" />
+      <xsd:element name="transitionalPINRequestDetail">
+        <xsd:complexType>
+          <xsd:complexContent mixed="false">
+            <xsd:extension base="ns0:pfaRequest">
+              <xsd:sequence>
+                <xsd:element name="body">
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="contributor">
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element name="personalData">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="title" type="xsd:string" />
+                                  <xsd:element name="surname" type="xsd:string" />
+                                  <xsd:element name="firstName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                                  <xsd:element name="gender" type="xsd:string" />
+                                  <xsd:element name="maritalStatus" type="xsd:string" />
+                                  <xsd:element name="nationality" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="stateOfOriginCode" type="xsd:string" />
+                                  <xsd:element name="dateOfBirth" type="xsd:anySimpleType" />
+                                  <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="residenceCountryCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceHouseNameOrNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="residenceZipCode" type="xsd:string" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="employmentRecord">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="sectorClass" type="xsd:string" />
+                                  <xsd:element name="employerCode" type="xsd:string" />
+                                  <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                                  <xsd:element name="countryCode" type="xsd:string" />
+                                  <xsd:element name="stateCode" type="xsd:string" />
+                                  <xsd:element name="localGovernmentCode" type="xsd:string" />
+                                  <xsd:element name="townCity" type="xsd:string" />
+                                  <xsd:element name="streetName" type="xsd:string" />
+                                  <xsd:element name="buildingNameOrNumber" type="xsd:string" />
+                                  <xsd:element name="zipCode" type="xsd:string" />
+                                  <xsd:element name="poBox" type="xsd:string" />
+                                  <xsd:element name="phoneNumber" type="xsd:string" />
+                                  <xsd:element minOccurs="0" name="dateOfFirstAppointment" type="xsd:date" />
+                                  <xsd:element name="dateOfCurrentEmployment" type="xsd:date" />
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:extension>
+          </xsd:complexContent>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="transitionalPinRequestResponse">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="transitionalPinResponse" type="xsd:string" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="pfaRequest">
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="header">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="pfaCode" type="xsd:string" />
+            <xsd:element name="requestCode" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="biodataUpdateRequest" type="ns0:biodataUpdateRequest" />
+  <xsd:element name="biodataUpdateRequestResponse" type="ns0:biodataUpdateRequestResponse" />
+  <xsd:element name="biometricUpdateRequest" type="ns0:biometricUpdateRequest" />
+  <xsd:element name="biometricUpdateRequestResponse" type="ns0:biometricUpdateRequestResponse" />
+  <xsd:element name="getRequestStatus" type="ns0:getRequestStatus" />
+  <xsd:element name="getRequestStatusResponse" type="ns0:getRequestStatusResponse" />
+  <xsd:element name="recaptureRequest" type="ns0:recaptureRequest" />
+  <xsd:element name="recaptureRequestResponse" type="ns0:recaptureRequestResponse" />
+  <xsd:element name="registrationRequest" type="ns0:registrationRequest" />
+  <xsd:element name="registrationRequestResponse" type="ns0:registrationRequestResponse" />
+  <xsd:element name="transitionalPinRequest" type="ns0:transitionalPinRequest" />
+  <xsd:element name="transitionalPinRequestResponse" type="ns0:transitionalPinRequestResponse" />
+  <xsd:element name="ContributorBiodataUpdate">
+    <xsd:complexType>
+      <xsd:complexContent mixed="false">
+        <xsd:extension base="ns0:pfaRequest">
+          <xsd:sequence>
+            <xsd:element name="body">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element maxOccurs="unbounded" name="contributor">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="rsaPin" type="xsd:string" />
+                        <xsd:element name="surname" type="xsd:string" />
+                        <xsd:element name="firstName" type="xsd:string" />
+                        <xsd:element name="updates">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element maxOccurs="unbounded" name="field">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="fieldCode" type="xsd:string" />
+                                    <xsd:element name="oldValue" type="xsd:string" />
+                                    <xsd:element name="newValue" type="xsd:string" />
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:extension>
+      </xsd:complexContent>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="ContributorBiometricUpdate">
+    <xsd:complexType>
+      <xsd:complexContent mixed="false">
+        <xsd:extension base="ns0:pfaRequest">
+          <xsd:sequence>
+            <xsd:element name="body">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element maxOccurs="unbounded" name="contributor">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="rsaPin" type="xsd:string" />
+                        <xsd:element name="surname" type="xsd:string" />
+                        <xsd:element name="firstName" type="xsd:string" />
+                        <xsd:element name="biometric">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="updateType" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="picture" type="xsd:base64Binary" />
+                              <xsd:element minOccurs="0" name="signature" type="xsd:base64Binary" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:extension>
+      </xsd:complexContent>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="RecaptureRequest">
+    <xsd:complexType>
+      <xsd:complexContent mixed="false">
+        <xsd:extension base="ns0:pfaRequest">
+          <xsd:sequence>
+            <xsd:element name="body">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element maxOccurs="unbounded" name="contributor">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="dateOfRecapture" type="xsd:date" />
+                        <xsd:element name="formNumber" type="xsd:string" />
+                        <xsd:element name="personalData">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="rsaStatus" type="xsd:string" />
+                              <xsd:element name="rsaPin" type="xsd:string" />
+                              <xsd:element name="bvn" type="xsd:string" />
+                              <xsd:element name="nin" type="xsd:string" />
+                              <xsd:element name="title" type="xsd:string" />
+                              <xsd:element name="surname" type="xsd:string" />
+                              <xsd:element name="firstName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="maidenOrFormerName" type="xsd:string" />
+                              <xsd:element name="gender" type="xsd:string" />
+                              <xsd:element name="maritalStatus" type="xsd:string" />
+                              <xsd:element name="nationality" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="stateOfOriginCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="localGovernmentOfOriginCode" type="xsd:string" />
+                              <xsd:element name="dateOfBirth" type="xsd:anySimpleType" />
+                              <xsd:element name="placeOfBirth" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="residenceCountryCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceHouseNameOrNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceZipCode" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="employmentRecord">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="sectorClass" type="xsd:string" />
+                              <xsd:element name="employerCode" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="countryCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="stateCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="localGovernmentCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="townCity" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="streetName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="buildingNameOrNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="natureOfBusiness" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="dateOfFirstAppointment" type="xsd:date" />
+                              <xsd:element minOccurs="0" name="dateOfCurrentEmployment" type="xsd:date" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="nextOfKinDetail">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="title" type="xsd:string" />
+                              <xsd:element name="gender" type="xsd:string" />
+                              <xsd:element name="surname" type="xsd:string" />
+                              <xsd:element name="firstName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                              <xsd:element name="relationship" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="residenceCountryCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceHouseNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="biometric">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="picture" type="xsd:base64Binary" />
+                              <xsd:element minOccurs="0" name="signature" type="xsd:base64Binary" />
+                              <xsd:element name="consentForm" type="xsd:base64Binary" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:extension>
+      </xsd:complexContent>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="ContributorRegistrationRequest">
+    <xsd:complexType>
+      <xsd:complexContent mixed="false">
+        <xsd:extension base="ns0:pfaRequest">
+          <xsd:sequence>
+            <xsd:element name="body">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element maxOccurs="unbounded" name="contributor">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="formNumber" type="xsd:string" />
+                        <xsd:element name="personalData">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="registrationType" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="temporaryPin" type="xsd:string" />
+                              <xsd:element name="bvn" type="xsd:string" />
+                              <xsd:element name="nin" type="xsd:string" />
+                              <xsd:element name="title" type="xsd:string" />
+                              <xsd:element name="surname" type="xsd:string" />
+                              <xsd:element name="firstName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="maidenOrFormerName" type="xsd:string" />
+                              <xsd:element name="gender" type="xsd:string" />
+                              <xsd:element name="maritalStatus" type="xsd:string" />
+                              <xsd:element name="nationality" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="stateOfOriginCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="localGovernmentOfOriginCode" type="xsd:string" />
+                              <xsd:element name="dateOfBirth" type="xsd:anySimpleType" />
+                              <xsd:element name="placeOfBirth" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="residenceCountryCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceHouseNameOrNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceZipCode" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="employmentRecord">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="sectorClass" type="xsd:string" />
+                              <xsd:element name="employerCode" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="countryCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="stateCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="localGovernmentCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="townCity" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="streetName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="buildingNameOrNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="natureOfBusiness" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="dateOfFirstAppointment" type="xsd:date" />
+                              <xsd:element minOccurs="0" name="dateOfCurrentEmployment" type="xsd:date" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="nextOfKinDetail">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="title" type="xsd:string" />
+                              <xsd:element name="gender" type="xsd:string" />
+                              <xsd:element name="surname" type="xsd:string" />
+                              <xsd:element name="firstName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                              <xsd:element name="relationship" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="residenceCountryCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceHouseNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="zipCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="biometric">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="picture" type="xsd:base64Binary" />
+                              <xsd:element minOccurs="0" name="signature" type="xsd:base64Binary" />
+                              <xsd:element name="consentForm" type="xsd:base64Binary" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:extension>
+      </xsd:complexContent>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="TransitionalPINRequest">
+    <xsd:complexType>
+      <xsd:complexContent mixed="false">
+        <xsd:extension base="ns0:pfaRequest">
+          <xsd:sequence>
+            <xsd:element name="body">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element maxOccurs="unbounded" name="contributor">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="personalData">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="title" type="xsd:string" />
+                              <xsd:element name="surname" type="xsd:string" />
+                              <xsd:element name="firstName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="middleName" type="xsd:string" />
+                              <xsd:element name="gender" type="xsd:string" />
+                              <xsd:element name="maritalStatus" type="xsd:string" />
+                              <xsd:element name="nationality" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="stateOfOriginCode" type="xsd:string" />
+                              <xsd:element name="dateOfBirth" type="xsd:anySimpleType" />
+                              <xsd:element minOccurs="0" name="email" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="poBox" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="residenceCountryCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStateCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceLocalGovernmentCode" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceTownCity" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceStreetName" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceHouseNameOrNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="residenceZipCode" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="employmentRecord">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="sectorClass" type="xsd:string" />
+                              <xsd:element name="employerCode" type="xsd:string" />
+                              <xsd:element name="nigeriaOrAbroad" type="xsd:string" />
+                              <xsd:element name="countryCode" type="xsd:string" />
+                              <xsd:element name="stateCode" type="xsd:string" />
+                              <xsd:element name="localGovernmentCode" type="xsd:string" />
+                              <xsd:element name="townCity" type="xsd:string" />
+                              <xsd:element name="streetName" type="xsd:string" />
+                              <xsd:element name="buildingNameOrNumber" type="xsd:string" />
+                              <xsd:element name="zipCode" type="xsd:string" />
+                              <xsd:element name="poBox" type="xsd:string" />
+                              <xsd:element name="phoneNumber" type="xsd:string" />
+                              <xsd:element minOccurs="0" name="dateOfFirstAppointment" type="xsd:date" />
+                              <xsd:element name="dateOfCurrentEmployment" type="xsd:date" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:extension>
+      </xsd:complexContent>
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

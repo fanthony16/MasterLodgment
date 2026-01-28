@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp1_2="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:tns="http://ws.services.model.ecrs.pencom.gov.ng/" xmlns:wsp="http://www.w3.org/ns/ws-policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" name="RequestSubmissionWS" targetNamespace="http://ws.services.model.ecrs.pencom.gov.ng/" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema>
+      <xsd:import schemaLocation="http://ecrs.pencom.gov.ng:7009/ECRS/RequestSubmissionWS?xsd=1" namespace="http://ws.services.model.ecrs.pencom.gov.ng/" />
+    </xsd:schema>
+  </types>
+  <message name="recaptureRequest">
+    <part name="parameters" element="tns:recaptureRequest" />
+  </message>
+  <message name="recaptureRequestResponse">
+    <part name="parameters" element="tns:recaptureRequestResponse" />
+  </message>
+  <message name="biodataUpdateRequest">
+    <part name="parameters" element="tns:biodataUpdateRequest" />
+  </message>
+  <message name="biodataUpdateRequestResponse">
+    <part name="parameters" element="tns:biodataUpdateRequestResponse" />
+  </message>
+  <message name="biometricUpdateRequest">
+    <part name="parameters" element="tns:biometricUpdateRequest" />
+  </message>
+  <message name="biometricUpdateRequestResponse">
+    <part name="parameters" element="tns:biometricUpdateRequestResponse" />
+  </message>
+  <message name="transitionalPinRequest">
+    <part name="parameters" element="tns:transitionalPinRequest" />
+  </message>
+  <message name="transitionalPinRequestResponse">
+    <part name="parameters" element="tns:transitionalPinRequestResponse" />
+  </message>
+  <message name="getRequestStatus">
+    <part name="parameters" element="tns:getRequestStatus" />
+  </message>
+  <message name="getRequestStatusResponse">
+    <part name="parameters" element="tns:getRequestStatusResponse" />
+  </message>
+  <message name="registrationRequest">
+    <part name="parameters" element="tns:registrationRequest" />
+  </message>
+  <message name="registrationRequestResponse">
+    <part name="parameters" element="tns:registrationRequestResponse" />
+  </message>
+  <portType name="RequestSubmissionWSEJBBean">
+    <operation name="recaptureRequest">
+      <input wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/recaptureRequestRequest" message="tns:recaptureRequest" />
+      <output wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/recaptureRequestResponse" message="tns:recaptureRequestResponse" />
+    </operation>
+    <operation name="biodataUpdateRequest">
+      <input wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/biodataUpdateRequestRequest" message="tns:biodataUpdateRequest" />
+      <output wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/biodataUpdateRequestResponse" message="tns:biodataUpdateRequestResponse" />
+    </operation>
+    <operation name="biometricUpdateRequest">
+      <input wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/biometricUpdateRequestRequest" message="tns:biometricUpdateRequest" />
+      <output wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/biometricUpdateRequestResponse" message="tns:biometricUpdateRequestResponse" />
+    </operation>
+    <operation name="transitionalPinRequest">
+      <input wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/transitionalPinRequestRequest" message="tns:transitionalPinRequest" />
+      <output wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/transitionalPinRequestResponse" message="tns:transitionalPinRequestResponse" />
+    </operation>
+    <operation name="getRequestStatus">
+      <input wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/getRequestStatusRequest" message="tns:getRequestStatus" />
+      <output wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/getRequestStatusResponse" message="tns:getRequestStatusResponse" />
+    </operation>
+    <operation name="registrationRequest">
+      <input wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/registrationRequestRequest" message="tns:registrationRequest" />
+      <output wsam:Action="http://ws.services.model.ecrs.pencom.gov.ng/RequestSubmissionWSEJBBean/registrationRequestResponse" message="tns:registrationRequestResponse" />
+    </operation>
+  </portType>
+  <binding name="RequestSubmissionWSEJBBeanPortBinding" type="tns:RequestSubmissionWSEJBBean">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="recaptureRequest">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="biodataUpdateRequest">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="biometricUpdateRequest">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="transitionalPinRequest">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getRequestStatus">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="registrationRequest">
+      <soap:operation soapAction="" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="RequestSubmissionWS">
+    <port name="RequestSubmissionWSEJBBeanPort" binding="tns:RequestSubmissionWSEJBBeanPortBinding">
+      <soap:address location="http://ecrs.pencom.gov.ng:7009/ECRS/RequestSubmissionWS" />
+    </port>
+  </service>
+</definitions>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://com.leadway_pensure.m/ws/smsall/" targetNamespace="http://com.leadway_pensure.m/ws/smsall/" version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="SMSExceptions" type="tns:SMSExceptions" />
+  <xs:element name="getdeliverystatusbypin" type="tns:getdeliverystatusbypin" />
+  <xs:element name="getdeliverystatusbypinResponse" type="tns:getdeliverystatusbypinResponse" />
+  <xs:element name="queuemessage" type="tns:queuemessage" />
+  <xs:element name="queuemessageResponse" type="tns:queuemessageResponse" />
+  <xs:element name="sayhello" type="tns:sayhello" />
+  <xs:element name="sayhelloResponse" type="tns:sayhelloResponse" />
+  <xs:element name="sendinstanttxt" type="tns:sendinstanttxt" />
+  <xs:element name="sendinstanttxtResponse" type="tns:sendinstanttxtResponse" />
+  <xs:complexType name="getdeliverystatusbypin">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="pin" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="getdeliverystatusbypinResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="deliverystatus">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="pin" type="xs:string" />
+            <xs:element minOccurs="0" name="mobilenosentto" type="xs:string" />
+            <xs:element minOccurs="0" name="message" type="xs:string" />
+            <xs:element minOccurs="0" name="queuedon" type="xs:dateTime" />
+            <xs:element minOccurs="0" name="senton" type="xs:dateTime" />
+            <xs:element minOccurs="0" name="deliverystatus" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SMSExceptions">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="errorcode" type="xs:int" />
+      <xs:element minOccurs="0" name="errordescription" type="xs:string" />
+      <xs:element minOccurs="0" name="message" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="queuemessage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="messageblock">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="pin" type="xs:string" />
+            <xs:element name="mobilenumber" type="xs:string" />
+            <xs:element name="message" type="xs:string" />
+            <xs:element minOccurs="0" name="processed_for" type="xs:dateTime" />
+            <xs:element minOccurs="0" name="othertags" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="queuemessageResponse">
+    <xs:sequence>
+      <xs:element name="sentstatus" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="sayhello">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="name" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="sayhelloResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="helloresponse" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="sendinstanttxt">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="messageblock">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="pin" type="xs:string" />
+            <xs:element name="mobilenumber" type="xs:string" />
+            <xs:element name="message" type="xs:string" />
+            <xs:element minOccurs="0" name="processed_for" type="xs:dateTime" />
+            <xs:element minOccurs="0" name="othertags" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="sendinstanttxtResponse">
+    <xs:sequence>
+      <xs:element name="sentstatus" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

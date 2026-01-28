@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns1="urn" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns2="http://DefaultNamespace" xmlns:impl="http://websms.ipintegrated.com/services/WSIntegrator_1" xmlns:intf="http://websms.ipintegrated.com/services/WSIntegrator_1" targetNamespace="http://websms.ipintegrated.com/services/WSIntegrator_1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="urn">
+      <xsd:import namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" />
+      <xsd:import namespace="http://DefaultNamespace" />
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <xsd:complexType name="WSIntegrator_SendSMSResult">
+        <xsd:sequence>
+          <xsd:element name="SendSuccess" type="xsd:boolean" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="OutMessageID" type="xsd:long" />
+          <xsd:element name="RawSMSCount" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_SendMultiSMS_SendSuccess">
+        <xsd:sequence>
+          <xsd:element name="RecipientName" nillable="true" type="xsd:string" />
+          <xsd:element name="RecipientPhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element name="OutMessageID" type="xsd:long" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_SendMultiSMS_SendFailed">
+        <xsd:sequence>
+          <xsd:element name="RecipientName" nillable="true" type="xsd:string" />
+          <xsd:element name="RecipientPhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_SendMultiSMSResult">
+        <xsd:sequence>
+          <xsd:element name="CallSuccess" type="xsd:boolean" />
+          <xsd:element name="CallErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="SomeMessagesPosted" type="xsd:boolean" />
+          <xsd:element name="MessagesPostedCount" type="xsd:int" />
+          <xsd:element name="MultiSMSValidList" nillable="true" type="intf:ArrayOf_tns1_WSIntegrator_SendMultiSMS_SendSuccess" />
+          <xsd:element name="MultiSMSInvalidList" nillable="true" type="intf:ArrayOf_tns1_WSIntegrator_SendMultiSMS_SendFailed" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_InboundSMS">
+        <xsd:sequence>
+          <xsd:element name="CallSuccess" type="xsd:boolean" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="MessagePresent" type="xsd:boolean" />
+          <xsd:element name="HandsetPhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element name="ShortCode" nillable="true" type="xsd:string" />
+          <xsd:element name="MessageContent" nillable="true" type="xsd:string" />
+          <xsd:element name="MessageReceivedAt" nillable="true" type="xsd:dateTime" />
+          <xsd:element name="NoOfParts" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_InboundSMSs">
+        <xsd:sequence>
+          <xsd:element name="CallSuccess" type="xsd:boolean" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="MessageList" nillable="true" type="intf:ArrayOf_xsd_anyType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_InboundReceipt">
+        <xsd:sequence>
+          <xsd:element name="CallSuccess" type="xsd:boolean" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="ReceiptPresent" type="xsd:boolean" />
+          <xsd:element name="ReceiptID" type="xsd:long" />
+          <xsd:element name="HandsetPhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element name="ShortCode" nillable="true" type="xsd:string" />
+          <xsd:element name="OutMessageID" type="xsd:long" />
+          <xsd:element name="MessagePostedOn" nillable="true" type="xsd:dateTime" />
+          <xsd:element name="MessageReceivedOn" nillable="true" type="xsd:dateTime" />
+          <xsd:element name="MessageDeliveryStatus" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_InboundReceiptObj">
+        <xsd:sequence>
+          <xsd:element name="ReceiptID" type="xsd:long" />
+          <xsd:element name="HandsetPhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element name="ShortCode" nillable="true" type="xsd:string" />
+          <xsd:element name="OutMessageID" type="xsd:long" />
+          <xsd:element name="MessagePostedOn" nillable="true" type="xsd:dateTime" />
+          <xsd:element name="MessageReceivedOn" nillable="true" type="xsd:dateTime" />
+          <xsd:element name="MessageDeliveryStatus" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_InboundReceipts">
+        <xsd:sequence>
+          <xsd:element name="CallSuccess" type="xsd:boolean" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="ReceiptList" nillable="true" type="intf:ArrayOf_tns1_WSIntegrator_InboundReceiptObj" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_getAccountInfoResult">
+        <xsd:sequence>
+          <xsd:element name="CallSuccess" type="xsd:boolean" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="AmountPresent" type="xsd:double" />
+          <xsd:element name="Currency" nillable="true" type="xsd:string" />
+          <xsd:element name="NumberOfHistoryMessages" type="xsd:int" />
+          <xsd:element name="AmountUsedByUsersForSMS" type="xsd:double" />
+          <xsd:element name="AmountUsedBySubaccountsForSMS" type="xsd:double" />
+          <xsd:element name="ProfitFromSubaccountsForSMS" type="xsd:double" />
+          <xsd:element name="AmountUsedByUsersForNumerator" type="xsd:double" />
+          <xsd:element name="AmountUsedBySubaccountsForNumerator" type="xsd:double" />
+          <xsd:element name="ProfitFromSubaccountsForNumerator" type="xsd:double" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://websms.ipintegrated.com/services/WSIntegrator_1">
+      <xsd:import namespace="http://DefaultNamespace" />
+      <xsd:import namespace="urn" />
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <xsd:complexType name="ArrayOf_xsd_string">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="xsd:string[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOf_tns1_WSIntegrator_SendMultiSMS_SendSuccess">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="tns1:WSIntegrator_SendMultiSMS_SendSuccess[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOf_tns1_WSIntegrator_SendMultiSMS_SendFailed">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="tns1:WSIntegrator_SendMultiSMS_SendFailed[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOf_xsd_anyType">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="xsd:anyType[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOf_tns1_WSIntegrator_InboundReceiptObj">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="tns1:WSIntegrator_InboundReceiptObj[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOf_xsd_base64Binary">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="xsd:byte[][]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOf_tns2_WSIntegrator_SendMultiMMS_SendSuccess">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="tns2:WSIntegrator_SendMultiMMS_SendSuccess[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOf_tns2_WSIntegrator_SendMultiMMS_SendFailed">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="tns2:WSIntegrator_SendMultiMMS_SendFailed[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://DefaultNamespace">
+      <xsd:import namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" />
+      <xsd:import namespace="urn" />
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <xsd:complexType name="WSIntegrator_SendMMSResult">
+        <xsd:sequence>
+          <xsd:element name="SendSuccess" type="xsd:boolean" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="OutMessageID" type="xsd:long" />
+          <xsd:element name="RawMMSCount" type="xsd:int" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_SendMultiMMS_SendSuccess">
+        <xsd:sequence>
+          <xsd:element name="RecipientName" nillable="true" type="xsd:string" />
+          <xsd:element name="RecipientPhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element name="OutMessageID" type="xsd:long" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_SendMultiMMS_SendFailed">
+        <xsd:sequence>
+          <xsd:element name="RecipientName" nillable="true" type="xsd:string" />
+          <xsd:element name="RecipientPhoneNo" nillable="true" type="xsd:string" />
+          <xsd:element name="ErrorMessage" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="WSIntegrator_SendMultiMMSResult">
+        <xsd:sequence>
+          <xsd:element name="CallSuccess" type="xsd:boolean" />
+          <xsd:element name="CallErrorMessage" nillable="true" type="xsd:string" />
+          <xsd:element name="SomeMessagesPosted" type="xsd:boolean" />
+          <xsd:element name="MessagesPostedCount" type="xsd:int" />
+          <xsd:element name="MultiMMSValidList" nillable="true" type="intf:ArrayOf_tns2_WSIntegrator_SendMultiMMS_SendSuccess" />
+          <xsd:element name="MultiMMSInvalidList" nillable="true" type="intf:ArrayOf_tns2_WSIntegrator_SendMultiMMS_SendFailed" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="sendMultiMMS_StringRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:string" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:boolean" />
+    <wsdl:part name="in7" type="xsd:dateTime" />
+    <wsdl:part name="in8" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in9" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in10" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in11" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in12" type="intf:ArrayOf_xsd_base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="sendSMS_StringResponse">
+    <wsdl:part name="sendSMS_StringReturn" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="getInboxMessageSingleResponse">
+    <wsdl:part name="getInboxMessageSingleReturn" type="tns1:WSIntegrator_InboundSMS" />
+  </wsdl:message>
+  <wsdl:message name="sendMultiMMSResponse">
+    <wsdl:part name="sendMultiMMSReturn" type="tns2:WSIntegrator_SendMultiMMSResult" />
+  </wsdl:message>
+  <wsdl:message name="sendMultiSMS_StringRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:string" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:boolean" />
+    <wsdl:part name="in7" type="xsd:dateTime" />
+    <wsdl:part name="in8" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in9" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in10" type="intf:ArrayOf_xsd_string" />
+  </wsdl:message>
+  <wsdl:message name="getInboxMessageMultiRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:int" />
+  </wsdl:message>
+  <wsdl:message name="sendMultiMMSRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:string" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:boolean" />
+    <wsdl:part name="in7" type="xsd:dateTime" />
+    <wsdl:part name="in8" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in9" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in10" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in11" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in12" type="intf:ArrayOf_xsd_base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="getAccountInfoResponse">
+    <wsdl:part name="getAccountInfoReturn" type="tns1:WSIntegrator_getAccountInfoResult" />
+  </wsdl:message>
+  <wsdl:message name="sendMMS_StringRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:boolean" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:dateTime" />
+    <wsdl:part name="in7" type="xsd:string" />
+    <wsdl:part name="in8" type="xsd:string" />
+    <wsdl:part name="in9" type="xsd:string" />
+    <wsdl:part name="in10" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in11" type="intf:ArrayOf_xsd_base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="testConnectionRequest" />
+  <wsdl:message name="getReceiptMultiRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:int" />
+  </wsdl:message>
+  <wsdl:message name="testAuthenticationResponse">
+    <wsdl:part name="testAuthenticationReturn" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="sendMMS_StringResponse">
+    <wsdl:part name="sendMMS_StringReturn" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="sendMMSResponse">
+    <wsdl:part name="sendMMSReturn" type="tns2:WSIntegrator_SendMMSResult" />
+  </wsdl:message>
+  <wsdl:message name="getInboxMessageSingleRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="testAuthenticationRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="getAccountInfoRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="sendSMSResponse">
+    <wsdl:part name="sendSMSReturn" type="tns1:WSIntegrator_SendSMSResult" />
+  </wsdl:message>
+  <wsdl:message name="sendSMSRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:boolean" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:dateTime" />
+    <wsdl:part name="in7" type="xsd:string" />
+    <wsdl:part name="in8" type="xsd:string" />
+    <wsdl:part name="in9" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="sendSMS_StringRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:boolean" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:dateTime" />
+    <wsdl:part name="in7" type="xsd:string" />
+    <wsdl:part name="in8" type="xsd:string" />
+    <wsdl:part name="in9" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="getReceiptSingleRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="sendMultiMMS_StringResponse">
+    <wsdl:part name="sendMultiMMS_StringReturn" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="sendMultiSMS_StringResponse">
+    <wsdl:part name="sendMultiSMS_StringReturn" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="getReceiptMultiResponse">
+    <wsdl:part name="getReceiptMultiReturn" type="tns1:WSIntegrator_InboundReceipts" />
+  </wsdl:message>
+  <wsdl:message name="testConnectionResponse">
+    <wsdl:part name="testConnectionReturn" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="sendMMSRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:boolean" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:dateTime" />
+    <wsdl:part name="in7" type="xsd:string" />
+    <wsdl:part name="in8" type="xsd:string" />
+    <wsdl:part name="in9" type="xsd:string" />
+    <wsdl:part name="in10" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in11" type="intf:ArrayOf_xsd_base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="sendMultiSMSResponse">
+    <wsdl:part name="sendMultiSMSReturn" type="tns1:WSIntegrator_SendMultiSMSResult" />
+  </wsdl:message>
+  <wsdl:message name="getReceiptSingleResponse">
+    <wsdl:part name="getReceiptSingleReturn" type="tns1:WSIntegrator_InboundReceipt" />
+  </wsdl:message>
+  <wsdl:message name="getInboxMessageMultiResponse">
+    <wsdl:part name="getInboxMessageMultiReturn" type="tns1:WSIntegrator_InboundSMSs" />
+  </wsdl:message>
+  <wsdl:message name="sendMultiSMSRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+    <wsdl:part name="in3" type="xsd:string" />
+    <wsdl:part name="in4" type="xsd:boolean" />
+    <wsdl:part name="in5" type="xsd:boolean" />
+    <wsdl:part name="in6" type="xsd:boolean" />
+    <wsdl:part name="in7" type="xsd:dateTime" />
+    <wsdl:part name="in8" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in9" type="intf:ArrayOf_xsd_string" />
+    <wsdl:part name="in10" type="intf:ArrayOf_xsd_string" />
+  </wsdl:message>
+  <wsdl:portType name="WSIntegrator_1">
+    <wsdl:operation name="sendSMS_String" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9">
+      <wsdl:input name="sendSMS_StringRequest" message="intf:sendSMS_StringRequest" />
+      <wsdl:output name="sendSMS_StringResponse" message="intf:sendSMS_StringResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="sendSMS" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9">
+      <wsdl:input name="sendSMSRequest" message="intf:sendSMSRequest" />
+      <wsdl:output name="sendSMSResponse" message="intf:sendSMSResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiSMS_String" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9 in10">
+      <wsdl:input name="sendMultiSMS_StringRequest" message="intf:sendMultiSMS_StringRequest" />
+      <wsdl:output name="sendMultiSMS_StringResponse" message="intf:sendMultiSMS_StringResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiSMS" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9 in10">
+      <wsdl:input name="sendMultiSMSRequest" message="intf:sendMultiSMSRequest" />
+      <wsdl:output name="sendMultiSMSResponse" message="intf:sendMultiSMSResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getInboxMessageSingle" parameterOrder="in0 in1">
+      <wsdl:input name="getInboxMessageSingleRequest" message="intf:getInboxMessageSingleRequest" />
+      <wsdl:output name="getInboxMessageSingleResponse" message="intf:getInboxMessageSingleResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getInboxMessageMulti" parameterOrder="in0 in1 in2">
+      <wsdl:input name="getInboxMessageMultiRequest" message="intf:getInboxMessageMultiRequest" />
+      <wsdl:output name="getInboxMessageMultiResponse" message="intf:getInboxMessageMultiResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getReceiptSingle" parameterOrder="in0 in1">
+      <wsdl:input name="getReceiptSingleRequest" message="intf:getReceiptSingleRequest" />
+      <wsdl:output name="getReceiptSingleResponse" message="intf:getReceiptSingleResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getReceiptMulti" parameterOrder="in0 in1 in2">
+      <wsdl:input name="getReceiptMultiRequest" message="intf:getReceiptMultiRequest" />
+      <wsdl:output name="getReceiptMultiResponse" message="intf:getReceiptMultiResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="testConnection">
+      <wsdl:input name="testConnectionRequest" message="intf:testConnectionRequest" />
+      <wsdl:output name="testConnectionResponse" message="intf:testConnectionResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="testAuthentication" parameterOrder="in0 in1">
+      <wsdl:input name="testAuthenticationRequest" message="intf:testAuthenticationRequest" />
+      <wsdl:output name="testAuthenticationResponse" message="intf:testAuthenticationResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getAccountInfo" parameterOrder="in0 in1">
+      <wsdl:input name="getAccountInfoRequest" message="intf:getAccountInfoRequest" />
+      <wsdl:output name="getAccountInfoResponse" message="intf:getAccountInfoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="sendMMS_String" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9 in10 in11">
+      <wsdl:input name="sendMMS_StringRequest" message="intf:sendMMS_StringRequest" />
+      <wsdl:output name="sendMMS_StringResponse" message="intf:sendMMS_StringResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="sendMMS" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9 in10 in11">
+      <wsdl:input name="sendMMSRequest" message="intf:sendMMSRequest" />
+      <wsdl:output name="sendMMSResponse" message="intf:sendMMSResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiMMS_String" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9 in10 in11 in12">
+      <wsdl:input name="sendMultiMMS_StringRequest" message="intf:sendMultiMMS_StringRequest" />
+      <wsdl:output name="sendMultiMMS_StringResponse" message="intf:sendMultiMMS_StringResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiMMS" parameterOrder="in0 in1 in2 in3 in4 in5 in6 in7 in8 in9 in10 in11 in12">
+      <wsdl:input name="sendMultiMMSRequest" message="intf:sendMultiMMSRequest" />
+      <wsdl:output name="sendMultiMMSResponse" message="intf:sendMultiMMSResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WSIntegrator_1SoapBinding" type="intf:WSIntegrator_1">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc" />
+    <wsdl:operation name="sendSMS_String">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendSMS_StringRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendSMS_StringResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="sendSMS">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendSMSRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendSMSResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiSMS_String">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendMultiSMS_StringRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendMultiSMS_StringResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiSMS">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendMultiSMSRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendMultiSMSResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getInboxMessageSingle">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getInboxMessageSingleRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getInboxMessageSingleResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getInboxMessageMulti">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getInboxMessageMultiRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getInboxMessageMultiResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getReceiptSingle">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getReceiptSingleRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getReceiptSingleResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getReceiptMulti">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getReceiptMultiRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getReceiptMultiResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="testConnection">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="testConnectionRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="testConnectionResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="testAuthentication">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="testAuthenticationRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="testAuthenticationResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAccountInfo">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getAccountInfoRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getAccountInfoResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="sendMMS_String">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendMMS_StringRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendMMS_StringResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="sendMMS">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendMMSRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendMMSResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiMMS_String">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendMultiMMS_StringRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendMultiMMS_StringResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="sendMultiMMS">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="sendMultiMMSRequest">
+        <wsdlsoap:body use="encoded" namespace="http://DefaultNamespace" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="sendMultiMMSResponse">
+        <wsdlsoap:body use="encoded" namespace="http://websms.ipintegrated.com/services/WSIntegrator_1" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WSIntegrator_1Service">
+    <wsdl:port name="WSIntegrator_1" binding="intf:WSIntegrator_1SoapBinding">
+      <wsdlsoap:address location="http://websms.ipintegrated.com/services/WSIntegrator_1" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

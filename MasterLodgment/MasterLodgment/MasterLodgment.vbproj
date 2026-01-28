@@ -1,0 +1,2249 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F7579B19-4B54-49E3-8182-8C3B963FD42D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>MasterLodgment.My.MyApplication</StartupObject>
+    <RootNamespace>MasterLodgment</RootNamespace>
+    <AssemblyName>MasterLodgment</AssemblyName>
+    <MyType>WindowsForms</MyType>
+    <ApplicationIcon>msnms.ico</ApplicationIcon>
+    <ManifestCertificateThumbprint>C85D3D6938553C3728B366BD8C8F1209498D51CD</ManifestCertificateThumbprint>
+    <ManifestKeyFile>MasterLodgment_TemporaryKey.pfx</ManifestKeyFile>
+    <GenerateManifests>true</GenerateManifests>
+    <TargetZone>LocalIntranet</TargetZone>
+    <SignManifests>true</SignManifests>
+    <PublishUrl>http://localhost/MasterLodgment/</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>MasterLodgment.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>MasterLodgment.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=10.2.3600.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.Framework, Version=10.2.3600.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Enterprise.InfoStore, Version=10.2.3600.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=10.2.3600.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Shared, Version=10.2.3600.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=10.2.3600.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\WINDOWS\assembly\GAC_MSIL\System.Web.Services\2.0.0.0__b03f5f7f11d50a3a\System.Web.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ContributorRegistration.vb" />
+    <Compile Include="DataSet1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="dsQuarterlySMS.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsQuarterlySMS.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Form6.Designer.vb">
+      <DependentUpon>Form6.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form6.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form7.Designer.vb">
+      <DependentUpon>Form7.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form7.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form9.Designer.vb">
+      <DependentUpon>Form9.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form9.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAllocationInterestDetails.Designer.vb">
+      <DependentUpon>frmAllocationInterestDetails.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAllocationInterestDetails.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConsolidatedUpdateReport.Designer.vb">
+      <DependentUpon>frmConsolidatedUpdateReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmConsolidatedUpdateReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmContributionInterestDetails.Designer.vb">
+      <DependentUpon>frmContributionInterestDetails.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmContributionInterestDetails.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmContributionUploadSummary.Designer.vb">
+      <DependentUpon>frmContributionUploadSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmContributionUploadSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCRUComments.Designer.vb">
+      <DependentUpon>frmCRUComments.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCRUComments.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDisengagement.Designer.vb">
+      <DependentUpon>frmDisengagement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDisengagement.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEmployee.Designer.vb">
+      <DependentUpon>frmEmployee.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEmployee.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEmployerCodeUpdate.Designer.vb">
+      <DependentUpon>frmEmployerCodeUpdate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEmployerCodeUpdate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEnrollmentCorrection.Designer.vb">
+      <DependentUpon>frmEnrollmentCorrection.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEnrollmentCorrection.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEnrollmentCorrectionDataSync.Designer.vb">
+      <DependentUpon>frmEnrollmentCorrectionDataSync.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEnrollmentCorrectionDataSync.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEnrollmentCorrectionMain.Designer.vb">
+      <DependentUpon>frmEnrollmentCorrectionMain.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEnrollmentCorrectionMain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEnrollment_Backup.Designer.vb">
+      <DependentUpon>frmEnrollment_Backup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEnrollment_Backup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEquityReturns.Designer.vb">
+      <DependentUpon>frmEquityReturns.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEquityReturns.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmformrefGenerator.Designer.vb">
+      <DependentUpon>frmformrefGenerator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmformrefGenerator.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmIACReport.Designer.vb">
+      <DependentUpon>frmIACReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmIACReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInterestModule.Designer.vb">
+      <DependentUpon>frmInterestModule.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInterestModule.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInterestSetup.Designer.vb">
+      <DependentUpon>frmInterestSetup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInterestSetup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLodgmentPosition2.Designer.vb">
+      <DependentUpon>frmLodgmentPosition2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLodgmentPosition2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLodgmentPositionReport.Designer.vb">
+      <DependentUpon>frmLodgmentPositionReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLodgmentPositionReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAgentPicker.Designer.vb">
+      <DependentUpon>frmAgentPicker.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAgentPicker.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDataCorrectionManual.designer.vb">
+      <DependentUpon>frmDataCorrectionManual.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDataCorrectionManual.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAccessControl.Designer.vb">
+      <DependentUpon>frmAccessControl.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAccessControl.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApplicationEvents.vb" />
+    <Compile Include="frmClientLodgmentAcknowledger.Designer.vb">
+      <DependentUpon>frmClientLodgmentAcknowledger.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmClientLodgmentAcknowledger.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDataCorrection.designer.vb">
+      <DependentUpon>frmDataCorrection.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDataCorrection.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDataCorrectionApproval.Designer.vb">
+      <DependentUpon>frmDataCorrectionApproval.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDataCorrectionApproval.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDataCorrectionReport.Designer.vb">
+      <DependentUpon>frmDataCorrectionReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDataCorrectionReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDataUpdateComment.Designer.vb">
+      <DependentUpon>frmDataUpdateComment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDataUpdateComment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDataUpdateRequest.Designer.vb">
+      <DependentUpon>frmDataUpdateRequest.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDataUpdateRequest.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLodgmentReciept.Designer.vb">
+      <DependentUpon>frmLodgmentReciept.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLodgmentReciept.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLodgmentSnapShot.Designer.vb">
+      <DependentUpon>frmLodgmentSnapShot.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLodgmentSnapShot.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMapSource.Designer.vb">
+      <DependentUpon>frmMapSource.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMapSource.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMissingLodgmentID.Designer.vb">
+      <DependentUpon>frmMissingLodgmentID.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMissingLodgmentID.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNetworkApplication.Designer.vb">
+      <DependentUpon>frmNetworkApplication.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmNetworkApplication.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNSIFTNewApplication.Designer.vb">
+      <DependentUpon>frmNSIFTNewApplication.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmNSIFTNewApplication.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNSITFApplicationReport.Designer.vb">
+      <DependentUpon>frmNSITFApplicationReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmNSITFApplicationReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNSITFApplications.Designer.vb">
+      <DependentUpon>frmNSITFApplications.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmNSITFApplications.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmOtherReconItem.Designer.vb">
+      <DependentUpon>frmOtherReconItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmOtherReconItem.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPaymentOrderPrinter.Designer.vb">
+      <DependentUpon>frmPaymentOrderPrinter.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPaymentOrderPrinter.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPayoutforUpdate.Designer.vb">
+      <DependentUpon>frmPayoutforUpdate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPayoutforUpdate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPayoutgeneration.Designer.vb">
+      <DependentUpon>frmPayoutgeneration.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPayoutgeneration.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPayOutypes.Designer.vb">
+      <DependentUpon>frmPayOutypes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPayOutypes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPenaltyReversal.Designer.vb">
+      <DependentUpon>frmPenaltyReversal.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPenaltyReversal.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmQuarterSMS.Designer.vb">
+      <DependentUpon>frmQuarterSMS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmQuarterSMS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReconsLodgments.Designer.vb">
+      <DependentUpon>frmReconsLodgments.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReconsLodgments.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRefundAuthorisationReview.Designer.vb">
+      <DependentUpon>frmRefundAuthorisationReview.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRefundAuthorisationReview.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReportAccountChart.Designer.vb">
+      <DependentUpon>frmReportAccountChart.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReportAccountChart.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReportDetail.Designer.vb">
+      <DependentUpon>frmReportDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReportDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReportGenerate.Designer.vb">
+      <DependentUpon>frmReportGenerate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReportGenerate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReportGenerator.Designer.vb">
+      <DependentUpon>frmReportGenerator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReportGenerator.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReportMaster.Designer.vb">
+      <DependentUpon>frmReportMaster.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReportMaster.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReportsGenerator.Designer.vb">
+      <DependentUpon>frmReportsGenerator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReportsGenerator.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReversalDataGenerator.Designer.vb">
+      <DependentUpon>frmReversalDataGenerator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReversalDataGenerator.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRMASExpections.Designer.vb">
+      <DependentUpon>frmRMASExpections.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRMASExpections.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRMASXML.Designer.vb">
+      <DependentUpon>frmRMASXML.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRMASXML.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRMASXMLGenerator.Designer.vb">
+      <DependentUpon>frmRMASXMLGenerator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRMASXMLGenerator.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmScheduleChaseBoard.Designer.vb">
+      <DependentUpon>frmScheduleChaseBoard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmScheduleChaseBoard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmScheduleLoader.Designer.vb">
+      <DependentUpon>frmScheduleLoader.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmScheduleLoader.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmScreenLock.Designer.vb">
+      <DependentUpon>frmScreenLock.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmScreenLock.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSHFManagementReport.Designer.vb">
+      <DependentUpon>frmSHFManagementReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSHFManagementReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSubplan.Designer.vb">
+      <DependentUpon>frmSubplan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSubplan.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSurePayBankPaymentUpload.Designer.vb">
+      <DependentUpon>frmSurePayBankPaymentUpload.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSurePayBankPaymentUpload.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTCFMovementDetail.Designer.vb">
+      <DependentUpon>frmTCFMovementDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTCFMovementDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTelethron.Designer.vb">
+      <DependentUpon>frmTelethron.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTelethron.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTelethronAdmin.Designer.vb">
+      <DependentUpon>frmTelethronAdmin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTelethronAdmin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTelethronDataCapture.Designer.vb">
+      <DependentUpon>frmTelethronDataCapture.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTelethronDataCapture.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTestWebServices.Designer.vb">
+      <DependentUpon>frmTestWebServices.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTestWebServices.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUpdateReconciliation.Designer.vb">
+      <DependentUpon>frmUpdateReconciliation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUpdateReconciliation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUploadExtract.Designer.vb">
+      <DependentUpon>frmUploadExtract.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUploadExtract.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LodgmentAgeAnalysisReport.Designer.vb">
+      <DependentUpon>LodgmentAgeAnalysisReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="LodgmentAgeAnalysisReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LodgmentProcessedSearch.Designer.vb">
+      <DependentUpon>LodgmentProcessedSearch.vb</DependentUpon>
+    </Compile>
+    <Compile Include="LodgmentProcessedSearch.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MailAttachmentUpload.vb" />
+    <Compile Include="MyClasses\Almightyformula.vb" />
+    <Compile Include="MyClasses\cIdleTimeStool.vb" />
+    <Compile Include="MyClasses\CurrencyConvertor.vb" />
+    <Compile Include="MyClasses\Default_.vb" />
+    <Compile Include="MyClasses\eFleetMaster.vb" />
+    <Compile Include="MyClasses\eMailPushTelethon.vb" />
+    <Compile Include="MyClasses\DataGridFormatCellEventArgs.vb" />
+    <Compile Include="MyClasses\DataGridFormattableTextBoxColumn.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="MyClasses\eMailPushRefund.vb" />
+    <Compile Include="MyClasses\eMailPush.vb" />
+    <Compile Include="MyClasses\Employee.vb" />
+    <Compile Include="MyClasses\FormatCellEventHandler.vb" />
+    <Compile Include="MyClasses\General.vb" />
+    <Compile Include="MyClasses\Lodgments.vb" />
+    <Compile Include="MyClasses\Personnel.vb" />
+    <Compile Include="MyClasses\PFAAWBR100.vb" />
+    <Compile Include="MyClasses\ReconLodgments.vb" />
+    <Compile Include="MyClasses\Refund.vb" />
+    <Compile Include="MyClasses\RefundUpload.vb" />
+    <Compile Include="MyClasses\ReportGenerator.vb" />
+    <Compile Include="MyClasses\smssender.vb" />
+    <Compile Include="MyClasses\Subplan.vb" />
+    <Compile Include="RecaptureRequest.vb" />
+    <Compile Include="Reports\AllRefundReport - Copy.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AllRefundReport - Copy.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\AllRefundReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AllRefundReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\AutoUpdate.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AutoUpdate.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\AutoUpdateException.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AutoUpdateException.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="MyClasses\DbConnection.vb" />
+    <Compile Include="Form3.Designer.vb">
+      <DependentUpon>Form3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form3.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form4.Designer.vb">
+      <DependentUpon>Form4.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form4.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form5.Designer.vb">
+      <DependentUpon>Form5.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form5.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm2LVReport.Designer.vb">
+      <DependentUpon>frm2LVReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm2LVReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmActivity.designer.vb">
+      <DependentUpon>frmActivity.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmActivity.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmActivityEntry.designer.vb">
+      <DependentUpon>frmActivityEntry.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmActivityEntry.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddUser.Designer.vb">
+      <DependentUpon>frmAddUser.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddUser.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmADLogon.Designer.vb">
+      <DependentUpon>frmADLogon.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmADLogon.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAllLodgementoRefund.Designer.vb">
+      <DependentUpon>frmAllLodgementoRefund.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAllLodgementoRefund.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAutoException.Designer.vb">
+      <DependentUpon>frmAutoException.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmAutoException.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBrowsefile.Designer.vb">
+      <DependentUpon>frmBrowsefile.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmBrowsefile.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCalculator.Designer.vb">
+      <DependentUpon>frmCalculator.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCalculator.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChangePwd.Designer.vb">
+      <DependentUpon>frmChangePwd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmChangePwd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmClearedClientRelation.Designer.vb">
+      <DependentUpon>frmClearedClientRelation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmClearedClientRelation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmClientSchedule.Designer.vb">
+      <DependentUpon>frmClientSchedule.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmClientSchedule.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmConnect.Designer.vb">
+      <DependentUpon>frmConnect.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmConnect.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmContactInfo.Designer.vb">
+      <DependentUpon>frmContactInfo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmContactInfo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmContributionBrakedown.designer.vb">
+      <DependentUpon>frmContributionBrakedown.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmContributionBrakedown.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCrystalReports.Designer.vb">
+      <DependentUpon>frmCrystalReports.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCrystalReports.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCSDControl.Designer.vb">
+      <DependentUpon>frmCSDControl.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCSDControl.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCSDReport.Designer.vb">
+      <DependentUpon>frmCSDReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmCSDReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEnrollment.Designer.vb">
+      <DependentUpon>frmEnrollment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmEnrollment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFADLodgmentReport.Designer.vb">
+      <DependentUpon>frmFADLodgmentReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmFADLodgmentReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFundAdmin.designer.vb">
+      <DependentUpon>frmFundAdmin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmFundAdmin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInternalControl.Designer.vb">
+      <DependentUpon>frmInternalControl.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInternalControl.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLoadCSV.Designer.vb">
+      <DependentUpon>frmLoadCSV.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLoadCSV.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLodgementAnalysis.Designer.vb">
+      <DependentUpon>frmLodgementAnalysis.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLodgementAnalysis.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLodgmentBatchUpdate.Designer.vb">
+      <DependentUpon>frmLodgmentBatchUpdate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLodgmentBatchUpdate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLodgmentSummary.Designer.vb">
+      <DependentUpon>frmLodgmentSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLodgmentSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogdProcessDetail.Designer.vb">
+      <DependentUpon>frmLogdProcessDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogdProcessDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogon.Designer.vb">
+      <DependentUpon>frmLogon.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogon.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaualUpdate.Designer.vb">
+      <DependentUpon>frmMaualUpdate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMaualUpdate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMergeLodgment.Designer.vb">
+      <DependentUpon>frmMergeLodgment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMergeLodgment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMLReport.Designer.vb">
+      <DependentUpon>frmMLReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMLReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNewProgramConcept.Designer.vb">
+      <DependentUpon>frmNewProgramConcept.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmNewProgramConcept.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmNonUpdatable.Designer.vb">
+      <DependentUpon>frmNonUpdatable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmNonUpdatable.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmParents.Designer.vb">
+      <DependentUpon>frmParents.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmParents.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPencomXML.Designer.vb">
+      <DependentUpon>frmPencomXML.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmPencomXML.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmQueryClientLodgments.Designer.vb">
+      <DependentUpon>frmQueryClientLodgments.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmQueryClientLodgments.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRefundComment.Designer.vb">
+      <DependentUpon>frmRefundComment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRefundComment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRefundform.Designer.vb">
+      <DependentUpon>frmRefundform.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRefundform.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRefundform2.Designer.vb">
+      <DependentUpon>frmRefundform2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRefundform2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRefundReport.Designer.vb">
+      <DependentUpon>frmRefundReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRefundReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRevRef.Designer.vb">
+      <DependentUpon>frmRevRef.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRevRef.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRiskComment.Designer.vb">
+      <DependentUpon>frmRiskComment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRiskComment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRptViewerRefundForm.Designer.vb">
+      <DependentUpon>frmRptViewerRefundForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRptViewerRefundForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSaleAccount.Designer.vb">
+      <DependentUpon>frmSaleAccount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSaleAccount.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmScheduleReport.Designer.vb">
+      <DependentUpon>frmScheduleReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmScheduleReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetup.designer.vb">
+      <DependentUpon>frmSetup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSMStry.Designer.vb">
+      <DependentUpon>frmSMStry.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSMStry.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSplash.Designer.vb">
+      <DependentUpon>frmSplash.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSplash.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmStateRemitance.Designer.vb">
+      <DependentUpon>frmStateRemitance.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmStateRemitance.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmStmtQuery.Designer.vb">
+      <DependentUpon>frmStmtQuery.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmStmtQuery.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSummaryReport.Designer.vb">
+      <DependentUpon>frmSummaryReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSummaryReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUnClearedClientRelation.Designer.vb">
+      <DependentUpon>frmUnClearedClientRelation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUnClearedClientRelation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUnclearedLodgment.Designer.vb">
+      <DependentUpon>frmUnclearedLodgment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUnclearedLodgment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUpdateReport.Designer.vb">
+      <DependentUpon>frmUpdateReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUpdateReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUnUpdateLodgmentHistory.Designer.vb">
+      <DependentUpon>frmUnUpdateLodgmentHistory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUnUpdateLodgmentHistory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUpdateReportManual.Designer.vb">
+      <DependentUpon>frmUpdateReportManual.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUpdateReportManual.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUnUpdateLodgmentReport.Designer.vb">
+      <DependentUpon>frmUnUpdateLodgmentReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUnUpdateLodgmentReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUploadedCSVReport.Designer.vb">
+      <DependentUpon>frmUploadedCSVReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUploadedCSVReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUploadOthers.Designer.vb">
+      <DependentUpon>frmUploadOthers.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUploadOthers.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUploadReconciliation.Designer.vb">
+      <DependentUpon>frmUploadReconciliation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmUploadReconciliation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmVerification.Designer.vb">
+      <DependentUpon>frmVerification.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmVerification.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\AutoUpdateExceptionHistory.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AutoUpdateExceptionHistory.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\ConsolidatedUpdateReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ConsolidatedUpdateReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\CrystalReport1.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CrystalReport1.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentFADReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentFADReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentFADReportt.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentFADReportt.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentNoSchPerContact.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentNoSchPerContact.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentOutstandingAgeAnalysis.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentOutstandingAgeAnalysis.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentPosition.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentPosition.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentPositionFinance.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentPositionFinance.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentReciept.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentReciept.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\LodgmentSchStatus.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentSchStatus.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="PenModule.vb" />
+    <Compile Include="Progress.vb" />
+    <Compile Include="MyClasses\ReconInformation.vb" />
+    <Compile Include="Reports\LodgmentUploadCSVReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LodgmentUploadCSVReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MandateRSA.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MandateRSA.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\mgtReportPencom.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>mgtReportPencom.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\NSITFReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NSITFReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\reconsDailyMovementReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reconsDailyMovementReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\reconsMovement.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>reconsMovement.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\RefundAuthorisation.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RefundAuthorisation.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\SecondLevelReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SecondLevelReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\SecondLVReport.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SecondLVReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\SHFNotes.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SHFNotes.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\StandingOrder.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StandingOrder.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Telethon.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Telethon.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RiskModule.vb" />
+    <Compile Include="Reports\testing.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>testing.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Threading.Designer.vb">
+      <DependentUpon>Threading.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Threading.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="VEnrollment.vb" />
+    <Compile Include="Web References\com.ipintegrated.websms\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\com.pensure-nigeria.midas-das-test\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\localhost\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\midas-das-test\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ng.gov.pencom.ecrs\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\wsEmailValidation\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Form6.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form6.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form7.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form7.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form9.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form9.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAllocationInterestDetails.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmAllocationInterestDetails.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmConsolidatedUpdateReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmConsolidatedUpdateReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmContributionInterestDetails.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmContributionInterestDetails.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmContributionUploadSummary.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmContributionUploadSummary.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCRUComments.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmCRUComments.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDisengagement.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmDisengagement.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEmployee.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmEmployee.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEmployerCodeUpdate.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmEmployerCodeUpdate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEnrollmentCorrection.resx">
+      <DependentUpon>frmEnrollmentCorrection.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEnrollmentCorrectionDataSync.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmEnrollmentCorrectionDataSync.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEnrollmentCorrectionMain.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmEnrollmentCorrectionMain.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEnrollment_Backup.resx">
+      <DependentUpon>frmEnrollment_Backup.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEquityReturns.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmEquityReturns.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmformrefGenerator.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmformrefGenerator.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmIACReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmIACReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInterestModule.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmInterestModule.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInterestSetup.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmInterestSetup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLodgmentPosition2.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLodgmentPosition2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLodgmentPositionReport.resx">
+      <DependentUpon>frmLodgmentPositionReport.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAgentPicker.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmAgentPicker.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDataCorrectionManual.resx">
+      <DependentUpon>frmDataCorrectionManual.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAccessControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmAccessControl.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmClientLodgmentAcknowledger.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmClientLodgmentAcknowledger.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDataCorrection.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmDataCorrection.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDataCorrectionApproval.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmDataCorrectionApproval.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDataCorrectionReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmDataCorrectionReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDataUpdateComment.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmDataUpdateComment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDataUpdateRequest.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmDataUpdateRequest.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLodgmentReciept.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLodgmentReciept.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLodgmentSnapShot.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLodgmentSnapShot.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMapSource.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmMapSource.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMissingLodgmentID.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmMissingLodgmentID.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNetworkApplication.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmNetworkApplication.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNSIFTNewApplication.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmNSIFTNewApplication.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNSITFApplicationReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmNSITFApplicationReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNSITFApplications.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmNSITFApplications.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmOtherReconItem.resx">
+      <DependentUpon>frmOtherReconItem.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPaymentOrderPrinter.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmPaymentOrderPrinter.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPayoutforUpdate.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmPayoutforUpdate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPayoutgeneration.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmPayoutgeneration.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPayOutypes.resx">
+      <DependentUpon>frmPayOutypes.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPenaltyReversal.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmPenaltyReversal.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmQuarterSMS.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmQuarterSMS.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReconsLodgments.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReconsLodgments.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRefundAuthorisationReview.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRefundAuthorisationReview.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReportAccountChart.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReportAccountChart.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReportDetail.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReportDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReportGenerate.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReportGenerate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReportGenerator.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReportGenerator.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReportMaster.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReportMaster.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReportsGenerator.resx">
+      <DependentUpon>frmReportsGenerator.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReversalDataGenerator.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmReversalDataGenerator.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRMASExpections.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRMASExpections.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRMASXML.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRMASXML.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRMASXMLGenerator.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRMASXMLGenerator.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmScheduleChaseBoard.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmScheduleChaseBoard.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmScheduleLoader.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmScheduleLoader.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmScreenLock.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmScreenLock.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSHFManagementReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSHFManagementReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSubplan.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSubplan.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSurePayBankPaymentUpload.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSurePayBankPaymentUpload.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTCFMovementDetail.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmTCFMovementDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTelethron.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmTelethron.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTelethronAdmin.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmTelethronAdmin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTelethronDataCapture.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmTelethronDataCapture.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTestWebServices.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmTestWebServices.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUpdateReconciliation.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUpdateReconciliation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUploadExtract.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUploadExtract.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LodgmentAgeAnalysisReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LodgmentAgeAnalysisReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LodgmentProcessedSearch.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LodgmentProcessedSearch.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\AllRefundReport - Copy.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AllRefundReport - Copy.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\AllRefundReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AllRefundReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\AutoUpdate.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AutoUpdate.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\AutoUpdateException.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AutoUpdateException.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form3.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form3.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form4.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form4.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form5.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Form5.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm2LVReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frm2LVReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmActivity.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmActivity.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmActivityEntry.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmActivityEntry.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddUser.resx">
+      <DependentUpon>frmAddUser.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmADLogon.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmADLogon.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAllLodgementoRefund.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmAllLodgementoRefund.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAutoException.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmAutoException.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmBrowsefile.resx">
+      <DependentUpon>frmBrowsefile.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCalculator.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmCalculator.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChangePwd.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmChangePwd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmClearedClientRelation.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmClearedClientRelation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmClientSchedule.resx">
+      <DependentUpon>frmClientSchedule.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmConnect.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmConnect.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmContactInfo.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmContactInfo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmContributionBrakedown.resx">
+      <DependentUpon>frmContributionBrakedown.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCrystalReports.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmCrystalReports.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCSDControl.resx">
+      <DependentUpon>frmCSDControl.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCSDReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmCSDReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEnrollment.resx">
+      <DependentUpon>frmEnrollment.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFADLodgmentReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmFADLodgmentReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFundAdmin.resx">
+      <DependentUpon>frmFundAdmin.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInternalControl.resx">
+      <DependentUpon>frmInternalControl.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLoadCSV.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLoadCSV.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLodgementAnalysis.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLodgementAnalysis.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLodgmentBatchUpdate.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLodgmentBatchUpdate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLodgmentSummary.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLodgmentSummary.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogdProcessDetail.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmLogdProcessDetail.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogon.resx">
+      <DependentUpon>frmLogon.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMaualUpdate.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmMaualUpdate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMergeLodgment.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmMergeLodgment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMLReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmMLReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNewProgramConcept.resx">
+      <DependentUpon>frmNewProgramConcept.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmNonUpdatable.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmNonUpdatable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmParents.resx">
+      <DependentUpon>frmParents.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPencomXML.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmPencomXML.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmQueryClientLodgments.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmQueryClientLodgments.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRefundComment.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRefundComment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRefundform.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRefundform.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRefundform2.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRefundform2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRefundReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRefundReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRevRef.resx">
+      <DependentUpon>frmRevRef.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRiskComment.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRiskComment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRptViewerRefundForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmRptViewerRefundForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSaleAccount.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSaleAccount.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmScheduleReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmScheduleReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetup.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSetup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSMStry.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSMStry.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSplash.resx">
+      <DependentUpon>frmSplash.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStateRemitance.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmStateRemitance.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStmtQuery.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmStmtQuery.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSummaryReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSummaryReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUnClearedClientRelation.resx">
+      <DependentUpon>frmUnClearedClientRelation.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUnclearedLodgment.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUnclearedLodgment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUpdateReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUpdateReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUnUpdateLodgmentHistory.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUnUpdateLodgmentHistory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUpdateReportManual.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUpdateReportManual.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUnUpdateLodgmentReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUnUpdateLodgmentReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUploadedCSVReport.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUploadedCSVReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUploadOthers.resx">
+      <DependentUpon>frmUploadOthers.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUploadReconciliation.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmUploadReconciliation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmVerification.resx">
+      <DependentUpon>frmVerification.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\AutoUpdateExceptionHistory.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AutoUpdateExceptionHistory.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ConsolidatedUpdateReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ConsolidatedUpdateReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CrystalReport1.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CrystalReport1.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentFADReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentFADReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentFADReportt.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentFADReportt.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentNoSchPerContact.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentNoSchPerContact.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentOutstandingAgeAnalysis.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentOutstandingAgeAnalysis.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentPosition.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentPosition.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentPositionFinance.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentPositionFinance.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentReciept.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentReciept.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentSchStatus.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentSchStatus.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LodgmentUploadCSVReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LodgmentUploadCSVReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\MandateRSA.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>MandateRSA.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\mgtReportPencom.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>mgtReportPencom.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\NSITFReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>NSITFReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\reconsDailyMovementReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reconsDailyMovementReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\reconsMovement.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>reconsMovement.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RefundAuthorisation.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RefundAuthorisation.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\SecondLevelReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>SecondLevelReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\SecondLVReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>SecondLVReport.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\SHFNotes.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>SHFNotes.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\StandingOrder.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>StandingOrder.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Telethon.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Telethon.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\testing.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>testing.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Threading.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Threading.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="ADODB">
+      <Guid>{EF53050B-882E-4776-B643-EDA472E8E3F2}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>7</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="AxCrystalFileDialogLib">
+      <Guid>{C86A8BFA-8845-43A2-90C1-EEBCF4B73A76}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>7</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>aximp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="CrystalActiveXReportViewerLib102">
+      <Guid>{9899008A-DF67-4522-98B0-F7CDA5A5811B}</Guid>
+      <VersionMajor>10</VersionMajor>
+      <VersionMinor>2</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="CrystalFileDialogLib">
+      <Guid>{C86A8BFA-8845-43A2-90C1-EEBCF4B73A76}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>7</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="Microsoft.Office.Core">
+      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>7</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo2.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo1.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\msnms.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BINOCULR.ICO" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\save.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\OOFL.ICO" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Calc.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\smple_app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\W95mbx01.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Refresh.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DISTLSTL.ICO" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Importpackage.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ARW03RT.ICO" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\about.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DataSource.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CNFNOT.ICO" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Arw04rt.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Arw03lt.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Arw03lt1.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\inicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\outicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\saveicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Printer.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\viewicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\viewicon1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\viewiconn.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\editicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\approvalicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\getapprovalicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\editicon1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\viewiconn1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\retrieveicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tagAllicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tagAllicon1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tagAllicon2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\tagAllicon3.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\untagAllicon1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\untagAllicon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\newicom.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Configg" />
+    <None Include="MasterLodgment_TemporaryKey.pfx" />
+    <BaseApplicationManifest Include="My Project\app.manifest" />
+    <None Include="Resources\Information-icon.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="msnms.ico" />
+    <None Include="app.config" />
+    <None Include="dsQuarterlySMS.xsc">
+      <DependentUpon>dsQuarterlySMS.xsd</DependentUpon>
+    </None>
+    <None Include="dsQuarterlySMS.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsQuarterlySMS.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="dsQuarterlySMS.xss">
+      <DependentUpon>dsQuarterlySMS.xsd</DependentUpon>
+    </None>
+    <None Include="Web References\ng.gov.pencom.ecrs\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\ng.gov.pencom.ecrs\RequestSubmissionWS.wsdl" />
+    <None Include="Web References\ng.gov.pencom.ecrs\RequestSubmissionWS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\wsEmailValidation\EmailValidator.disco" />
+    <None Include="Resources\Untitled.png" />
+    <None Include="Resources\reset.png" />
+    <None Include="Resources\118677-matte-grey-square-icon-arrows-arrow-circle-refresh.png" />
+    <None Include="Resources\Preview-icon.png" />
+    <None Include="Resources\email-icon.gif" />
+    <None Include="Resources\UploadIcon.png" />
+    <None Include="DataSet1.xsc">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet1.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSet1.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="DataSet1.xss">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="Resources\icon.png" />
+    <None Include="Resources\imagesCAK479EX.jpg" />
+    <None Include="Resources\Arw04lt.ico" />
+    <None Include="Resources\update1.bmp" />
+    <None Include="Resources\update.bmp" />
+    <None Include="Resources\imagesCACWU6WA.jpg" />
+    <None Include="Resources\imagesCA1SB35R.jpg" />
+    <None Include="Resources\button_call.gif" />
+    <None Include="Resources\icon-next.gif" />
+    <None Include="Resources\next.png" />
+    <None Include="Web References\com.ipintegrated.websms\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_1.wsdl" />
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_getAccountInfoResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_InboundReceipt.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_InboundReceipts.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_InboundSMS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_InboundSMSs.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_SendMMSResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_SendMultiMMSResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_SendMultiSMSResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.ipintegrated.websms\WSIntegrator_SendSMSResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.pensure-nigeria.midas-das-test\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\com.pensure-nigeria.midas-das-test\testerport.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.pensure-nigeria.midas-das-test\testersv3.wsdl" />
+    <None Include="Web References\com.pensure-nigeria.midas-das-test\testReturnVals.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\localhost\Contributions.wsdl" />
+    <None Include="Web References\localhost\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\midas-das-test\getdeliverystatusbypinResponseDeliverystatus.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\midas-das-test\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+    <None Include="Web References\midas-das-test\smssender.wsdl" />
+    <None Include="Web References\midas-das-test\smssenderport.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\wsEmailValidation\EmailValidator.wsdl" />
+    <None Include="Web References\wsEmailValidation\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://ecrs.pencom.gov.ng:7009/ECRS/RequestSubmissionWS%3fWSDL">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ng.gov.pencom.ecrs\</RelPath>
+      <UpdateFromURL>http://ecrs.pencom.gov.ng:7009/ECRS/RequestSubmissionWS%3fWSDL</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>MasterLodgment_ng_gov_pencom_ecrs_RequestSubmissionWS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://localhost:14848/EmailValidator.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\wsEmailValidation\</RelPath>
+      <UpdateFromURL>http://localhost:14848/EmailValidator.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>MasterLodgment_wsEmailValidation_EmailValidator</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://localhost:16974/webServices/Contributions.asmx%3fWSDL">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\localhost\</RelPath>
+      <UpdateFromURL>http://localhost:16974/webServices/Contributions.asmx%3fWSDL</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>MasterLodgment_localhost_Contribution</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://midas-das-test:7070/smssender/smssenderport%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\midas-das-test\</RelPath>
+      <UpdateFromURL>http://midas-das-test:7070/smssender/smssenderport%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>MasterLodgment_midas_das_test_smssender</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://websms.ipintegrated.com/services/WSIntegrator_1%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.ipintegrated.websms\</RelPath>
+      <UpdateFromURL>http://websms.ipintegrated.com/services/WSIntegrator_1%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>MasterLodgment_com_ipintegrated_websms_WSIntegrator_1Service</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://midas-das-test.pensure-nigeria.com:7171/testersv3/testerport%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.pensure-nigeria.midas-das-test\</RelPath>
+      <UpdateFromURL>https://midas-das-test.pensure-nigeria.com:7171/testersv3/testerport%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>MasterLodgment_com_pensure_nigeria_midas_das_test_testersv3</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

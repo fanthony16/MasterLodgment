@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:wsp1_2="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:tns="http://com.leadway_pensure.m/ws/smsall/" xmlns:wsp="http://www.w3.org/ns/ws-policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" name="smssender" targetNamespace="http://com.leadway_pensure.m/ws/smsall/" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" xmlns:ssp="http://schemas.sun.com/2006/03/wss/server" xmlns:sunwsp="http://java.sun.com/xml/ns/wsit/policy" wsu:Id="smssenderportBindingPolicy">
+    <sp:SignedEncryptedSupportingTokens>
+      <wsp:Policy>
+        <sp:UsernameToken sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/AlwaysToRecipient">
+          <wsp:Policy>
+            <sp:WssUsernameToken10 />
+          </wsp:Policy>
+        </sp:UsernameToken>
+      </wsp:Policy>
+    </sp:SignedEncryptedSupportingTokens>
+    <sp:SymmetricBinding>
+      <wsp:Policy>
+        <sp:AlgorithmSuite>
+          <wsp:Policy>
+            <sp:Basic128 />
+          </wsp:Policy>
+        </sp:AlgorithmSuite>
+        <sp:IncludeTimestamp />
+        <sp:Layout>
+          <wsp:Policy>
+            <sp:Strict />
+          </wsp:Policy>
+        </sp:Layout>
+        <sp:OnlySignEntireHeadersAndBody />
+        <sp:ProtectionToken>
+          <wsp:Policy>
+            <sp:SecureConversationToken sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:BootstrapPolicy>
+                  <wsp:Policy>
+                    <sp:EncryptedParts>
+                      <sp:Body />
+                    </sp:EncryptedParts>
+                    <sp:SignedParts>
+                      <sp:Body />
+                      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="ReplyTo" />
+                      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="To" />
+                      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="From" />
+                      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="AckRequested" />
+                      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="CreateSequence" />
+                      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="Sequence" />
+                      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="MessageID" />
+                      <sp:Header Name="FaultTo" Namespace="http://www.w3.org/2005/08/addressing" />
+                      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="SequenceAcknowledgement" />
+                      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="Action" />
+                      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="RelatesTo" />
+                    </sp:SignedParts>
+                    <sp:SymmetricBinding>
+                      <wsp:Policy>
+                        <sp:AlgorithmSuite>
+                          <wsp:Policy>
+                            <sp:Basic128 />
+                          </wsp:Policy>
+                        </sp:AlgorithmSuite>
+                        <sp:IncludeTimestamp />
+                        <sp:Layout>
+                          <wsp:Policy>
+                            <sp:Strict />
+                          </wsp:Policy>
+                        </sp:Layout>
+                        <sp:OnlySignEntireHeadersAndBody />
+                        <sp:ProtectionToken>
+                          <wsp:Policy>
+                            <sp:X509Token sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/Never">
+                              <wsp:Policy>
+                                <sp:RequireIssuerSerialReference />
+                                <sp:WssX509V3Token10 />
+                              </wsp:Policy>
+                            </sp:X509Token>
+                          </wsp:Policy>
+                        </sp:ProtectionToken>
+                      </wsp:Policy>
+                    </sp:SymmetricBinding>
+                    <sp:Wss11>
+                      <wsp:Policy>
+                        <sp:MustSupportRefEncryptedKey />
+                        <sp:MustSupportRefIssuerSerial />
+                        <sp:MustSupportRefThumbprint />
+                      </wsp:Policy>
+                    </sp:Wss11>
+                  </wsp:Policy>
+                </sp:BootstrapPolicy>
+                <sp:RequireDerivedKeys />
+              </wsp:Policy>
+            </sp:SecureConversationToken>
+          </wsp:Policy>
+        </sp:ProtectionToken>
+      </wsp:Policy>
+    </sp:SymmetricBinding>
+    <sp:Trust13>
+      <wsp:Policy>
+        <sp:MustSupportIssuedTokens />
+        <sp:RequireClientEntropy />
+        <sp:RequireServerEntropy />
+      </wsp:Policy>
+    </sp:Trust13>
+    <sp:Wss11>
+      <wsp:Policy>
+        <sp:MustSupportRefEncryptedKey />
+        <sp:MustSupportRefIssuerSerial />
+        <sp:MustSupportRefThumbprint />
+      </wsp:Policy>
+    </sp:Wss11>
+    <wsam:Addressing />
+  </wsp:Policy>
+  <wsp:Policy xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" wsu:Id="smssenderportBinding_getdeliverystatusbypin_Input_Policy">
+    <sp:EncryptedParts>
+      <sp:Body />
+    </sp:EncryptedParts>
+    <sp:SignedParts>
+      <sp:Body />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="ReplyTo" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="To" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="From" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="AckRequested" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="CreateSequence" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="Sequence" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="MessageID" />
+      <sp:Header Name="FaultTo" Namespace="http://www.w3.org/2005/08/addressing" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="SequenceAcknowledgement" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="Action" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="RelatesTo" />
+    </sp:SignedParts>
+  </wsp:Policy>
+  <wsp:Policy xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" wsu:Id="smssenderportBinding_queuemessage_Input_Policy">
+    <sp:EncryptedParts>
+      <sp:Body />
+    </sp:EncryptedParts>
+    <sp:SignedParts>
+      <sp:Body />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="ReplyTo" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="To" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="From" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="AckRequested" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="CreateSequence" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="Sequence" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="MessageID" />
+      <sp:Header Name="FaultTo" Namespace="http://www.w3.org/2005/08/addressing" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="SequenceAcknowledgement" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="Action" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="RelatesTo" />
+    </sp:SignedParts>
+  </wsp:Policy>
+  <wsp:Policy xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" wsu:Id="smssenderportBinding_sayhello_Input_Policy">
+    <sp:EncryptedParts>
+      <sp:Body />
+    </sp:EncryptedParts>
+    <sp:SignedParts>
+      <sp:Body />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="ReplyTo" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="To" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="From" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="AckRequested" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="CreateSequence" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="Sequence" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="MessageID" />
+      <sp:Header Name="FaultTo" Namespace="http://www.w3.org/2005/08/addressing" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="SequenceAcknowledgement" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="Action" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="RelatesTo" />
+    </sp:SignedParts>
+  </wsp:Policy>
+  <wsp:Policy xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" wsu:Id="smssenderportBinding_getdeliverystatusbypin_Output_Policy">
+    <sp:EncryptedParts>
+      <sp:Body />
+    </sp:EncryptedParts>
+    <sp:SignedParts>
+      <sp:Body />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="ReplyTo" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="To" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="From" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="AckRequested" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="CreateSequence" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="Sequence" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="MessageID" />
+      <sp:Header Name="FaultTo" Namespace="http://www.w3.org/2005/08/addressing" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="SequenceAcknowledgement" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="Action" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="RelatesTo" />
+    </sp:SignedParts>
+  </wsp:Policy>
+  <wsp:Policy xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" wsu:Id="smssenderportBinding_queuemessage_Output_Policy">
+    <sp:EncryptedParts>
+      <sp:Body />
+    </sp:EncryptedParts>
+    <sp:SignedParts>
+      <sp:Body />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="ReplyTo" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="To" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="From" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="AckRequested" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="CreateSequence" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="Sequence" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="MessageID" />
+      <sp:Header Name="FaultTo" Namespace="http://www.w3.org/2005/08/addressing" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="SequenceAcknowledgement" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="Action" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="RelatesTo" />
+    </sp:SignedParts>
+  </wsp:Policy>
+  <wsp:Policy xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" wsu:Id="smssenderportBinding_sayhello_Output_Policy">
+    <sp:EncryptedParts>
+      <sp:Body />
+    </sp:EncryptedParts>
+    <sp:SignedParts>
+      <sp:Body />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="ReplyTo" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="To" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="From" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="AckRequested" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="CreateSequence" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="Sequence" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="MessageID" />
+      <sp:Header Name="FaultTo" Namespace="http://www.w3.org/2005/08/addressing" />
+      <sp:Header Namespace="http://docs.oasis-open.org/ws-rx/wsrm/200702" Name="SequenceAcknowledgement" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="Action" />
+      <sp:Header Namespace="http://www.w3.org/2005/08/addressing" Name="RelatesTo" />
+    </sp:SignedParts>
+  </wsp:Policy>
+  <types>
+    <xsd:schema>
+      <xsd:import schemaLocation="http://midas-das-test:7070/smssender/smssenderport?xsd=1" namespace="http://com.leadway_pensure.m/ws/smsall/" />
+    </xsd:schema>
+  </types>
+  <message name="sayhello">
+    <part name="parameters" element="tns:sayhello" />
+  </message>
+  <message name="sayhelloResponse">
+    <part name="parameters" element="tns:sayhelloResponse" />
+  </message>
+  <message name="sendinstanttxt">
+    <part name="parameters" element="tns:sendinstanttxt" />
+  </message>
+  <message name="sendinstanttxtResponse">
+    <part name="parameters" element="tns:sendinstanttxtResponse" />
+  </message>
+  <message name="SMSExceptions">
+    <part name="fault" element="tns:SMSExceptions" />
+  </message>
+  <message name="queuemessage">
+    <part name="parameters" element="tns:queuemessage" />
+  </message>
+  <message name="queuemessageResponse">
+    <part name="parameters" element="tns:queuemessageResponse" />
+  </message>
+  <message name="getdeliverystatusbypin">
+    <part name="parameters" element="tns:getdeliverystatusbypin" />
+  </message>
+  <message name="getdeliverystatusbypinResponse">
+    <part name="parameters" element="tns:getdeliverystatusbypinResponse" />
+  </message>
+  <portType name="LPSMSFromExternalWS">
+    <operation name="sayhello">
+      <input wsam:Action="hello_to_you" message="tns:sayhello" />
+      <output wsam:Action="http://com.leadway_pensure.m/ws/smsall/LPSMSFromExternalWS/sayhelloResponse" message="tns:sayhelloResponse" />
+    </operation>
+    <operation name="sendinstanttxt">
+      <input wsam:Action="send_instant_message" message="tns:sendinstanttxt" />
+      <output wsam:Action="http://com.leadway_pensure.m/ws/smsall/LPSMSFromExternalWS/sendinstanttxtResponse" message="tns:sendinstanttxtResponse" />
+      <fault wsam:Action="http://com.leadway_pensure.m/ws/smsall/LPSMSFromExternalWS/sendinstanttxt/Fault/SMSExceptions" name="SMSExceptions" message="tns:SMSExceptions" />
+    </operation>
+    <operation name="queuemessage">
+      <input wsam:Action="queue_message" message="tns:queuemessage" />
+      <output wsam:Action="http://com.leadway_pensure.m/ws/smsall/LPSMSFromExternalWS/queuemessageResponse" message="tns:queuemessageResponse" />
+      <fault wsam:Action="http://com.leadway_pensure.m/ws/smsall/LPSMSFromExternalWS/queuemessage/Fault/SMSExceptions" name="SMSExceptions" message="tns:SMSExceptions" />
+    </operation>
+    <operation name="getdeliverystatusbypin">
+      <input wsam:Action="delivery_status_by_pin" message="tns:getdeliverystatusbypin" />
+      <output wsam:Action="http://com.leadway_pensure.m/ws/smsall/LPSMSFromExternalWS/getdeliverystatusbypinResponse" message="tns:getdeliverystatusbypinResponse" />
+      <fault wsam:Action="http://com.leadway_pensure.m/ws/smsall/LPSMSFromExternalWS/getdeliverystatusbypin/Fault/SMSExceptions" name="SMSExceptions" message="tns:SMSExceptions" />
+    </operation>
+  </portType>
+  <binding name="smssenderportBinding" type="tns:LPSMSFromExternalWS">
+    <wsp:PolicyReference URI="#smssenderportBindingPolicy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="sayhello">
+      <soap12:operation soapAction="hello_to_you" />
+      <input>
+        <wsp:PolicyReference URI="#smssenderportBinding_sayhello_Input_Policy" />
+        <soap12:body use="literal" />
+      </input>
+      <output>
+        <wsp:PolicyReference URI="#smssenderportBinding_sayhello_Output_Policy" />
+        <soap12:body use="literal" />
+      </output>
+    </operation>
+    <operation name="sendinstanttxt">
+      <soap12:operation soapAction="send_instant_message" />
+      <input>
+        <wsp:PolicyReference URI="#smssenderportBinding_sayhello_Input_Policy" />
+        <soap12:body use="literal" />
+      </input>
+      <output>
+        <wsp:PolicyReference URI="#smssenderportBinding_sayhello_Output_Policy" />
+        <soap12:body use="literal" />
+      </output>
+      <fault name="SMSExceptions">
+        <soap12:fault use="literal" name="SMSExceptions" namespace="" />
+      </fault>
+    </operation>
+    <operation name="queuemessage">
+      <soap12:operation soapAction="queue_message" />
+      <input>
+        <wsp:PolicyReference URI="#smssenderportBinding_queuemessage_Input_Policy" />
+        <soap12:body use="literal" />
+      </input>
+      <output>
+        <wsp:PolicyReference URI="#smssenderportBinding_queuemessage_Output_Policy" />
+        <soap12:body use="literal" />
+      </output>
+      <fault name="SMSExceptions">
+        <soap12:fault use="literal" name="SMSExceptions" namespace="" />
+      </fault>
+    </operation>
+    <operation name="getdeliverystatusbypin">
+      <soap12:operation soapAction="delivery_status_by_pin" />
+      <input>
+        <wsp:PolicyReference URI="#smssenderportBinding_getdeliverystatusbypin_Input_Policy" />
+        <soap12:body use="literal" />
+      </input>
+      <output>
+        <wsp:PolicyReference URI="#smssenderportBinding_getdeliverystatusbypin_Output_Policy" />
+        <soap12:body use="literal" />
+      </output>
+      <fault name="SMSExceptions">
+        <soap12:fault use="literal" name="SMSExceptions" namespace="" />
+      </fault>
+    </operation>
+  </binding>
+  <service name="smssender">
+    <port name="smssenderport" binding="tns:smssenderportBinding">
+      <soap12:address location="http://midas-das-test:7070/smssender/smssenderport" />
+    </port>
+  </service>
+</definitions>
